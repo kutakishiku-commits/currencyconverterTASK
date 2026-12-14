@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Конвертер валют</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Конвертер валют</h1>
+
+    <!-- Конвертация -->
+    <div class="card">
+      <div class="row">
+        <input type="number" id="amount" value="100" min="0" placeholder="Сумма" />
+        <select id="from"></select>
+        <button id="swapBtn" title="Поменять местами">⇄</button>
+        <select id="to"></select>
+        <button id="favBtn" title="Добавить в избранное">★</button>
+      </div>
+
+      <div class="result" id="result">Загрузка курса...</div>
+      <button id="saveBtn" class="primary">Сохранить в историю</button>
+    </div>
+
+    <!-- Избранные валюты -->
+    <div class="card">
+      <h2>Избранные валюты</h2>
+      <div id="favoritesList" class="favorites"></div>
+    </div>
+
+    <!-- График курса -->
+    <div class="card">
+      <div class="card-top">
+        <h2 id="chartTitle">График курса</h2>
+        <div>
+          <button id="days7" class="tab active">7 дней</button>
+          <button id="days30" class="tab">30 дней</button>
+        </div>
+      </div>
+      <canvas id="chart" height="120"></canvas>
+    </div>
+
+    <!-- История конвертаций -->
+    <div class="card">
+      <h2>История конвертаций</h2>
+      <ul id="historyList" class="history"></ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
